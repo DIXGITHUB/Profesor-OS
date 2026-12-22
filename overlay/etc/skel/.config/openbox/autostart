@@ -1,0 +1,16 @@
+# Profesor OS - Arranque ultra liviano
+
+# Fondo de pantalla
+feh --bg-scale /usr/share/profesor-os/wallpaper.png &
+
+# Notificaciones livianas
+dunst &
+
+# Barra de tareas inferior (tint2)
+tint2 &
+
+# Applets del sistema (Wi-Fi, Bluetooth, Volumen, Batería)
+(sleep 1 && nm-applet) &
+(sleep 2 && blueman-applet) &
+(sleep 2 && volumeicon) &
+(sleep 2 && cbatticon -i symbolic) &

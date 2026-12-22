@@ -1,0 +1,20 @@
+#!/bin/bash
+# Diálogo simple de apagado / reinicio para Profesor OS
+
+CHOICE=$(zenity --list \
+    --title="Profesor OS" \
+    --text="¿Qué deseas hacer?" \
+    --radiolist \
+    --column="" --column="Acción" \
+    TRUE "Apagar el computador" \
+    FALSE "Reiniciar el computador" \
+    --width=300 --height=200 2>/dev/null)
+
+case "$CHOICE" in
+    "Apagar el computador")
+        systemctl poweroff
+        ;;
+    "Reiniciar el computador")
+        systemctl reboot
+        ;;
+esac

@@ -1,0 +1,125 @@
+# Profesor OS - Barra de tareas inferior ultra liviana (tint2)
+# Sin menús pesados: solo accesos directos, ventanas abiertas, Wi-Fi, Bluetooth,
+# Modo Avión, Brillo, Volumen, Batería, Hora/Día y Apagar.
+
+#---- Backgrounds ----
+# ID 1: Barra principal
+rounded = 0
+border_width = 1
+border_sides = T
+background_color = #0f172a 96
+border_color = #1e293b 100
+
+# ID 2: Ventana activa
+rounded = 6
+border_width = 0
+background_color = #1e293b 100
+border_color = #38bdf8 100
+
+# ID 3: Ventana inactiva
+rounded = 6
+border_width = 0
+background_color = #0f172a 0
+border_color = #000000 0
+
+# ID 4: Botón hover / icono activo
+rounded = 6
+border_width = 0
+background_color = #334155 85
+border_color = #000000 0
+
+#---- Panel ----
+panel_items = L T S P P C P
+panel_size = 100% 44
+panel_margin = 0 0
+panel_padding = 8 4 8
+panel_background_id = 1
+wm_menu = 0
+panel_dock = 0
+panel_position = bottom center horizontal
+panel_layer = top
+panel_monitor = all
+strut_policy = follow_size
+panel_window_name = tint2
+autohide = 0
+
+#---- Launchers (solo lo esencial, sin menú pesado) ----
+launcher_padding = 6 4 10
+launcher_background_id = 0
+launcher_icon_size = 26
+launcher_icon_theme_override = 0
+launcher_tooltip = 1
+launcher_item_app = /usr/share/applications/profesor-chrome.desktop
+launcher_item_app = /usr/share/applications/io.github.celluloid_player.Celluloid.desktop
+launcher_item_app = /usr/share/applications/viewnior.desktop
+launcher_item_app = /usr/share/applications/pcmanfm.desktop
+launcher_item_app = /usr/share/applications/profesor-installer.desktop
+
+#---- Taskbar (ventanas abiertas) ----
+taskbar_mode = single_desktop
+taskbar_hide_if_empty = 0
+taskbar_padding = 6 4 6
+taskbar_background_id = 0
+taskbar_active_background_id = 0
+task_text = 1
+task_icon = 1
+task_centered = 0
+task_maximum_size = 180 34
+task_padding = 8 4 6
+task_font = Sans 9
+task_font_color = #cbd5e1 100
+task_active_font_color = #f8fafc 100
+task_background_id = 3
+task_active_background_id = 2
+task_iconified_background_id = 3
+mouse_left = toggle_iconify
+mouse_middle = close
+mouse_right = none
+
+#---- System Tray (Wi-Fi, Bluetooth, Volumen, Batería) ----
+systray_padding = 6 4 8
+systray_background_id = 0
+systray_sort = ascending
+systray_icon_size = 20
+systray_icon_asb = 100 0 0
+systray_monitor = primary
+
+#---- Botón 1: Modo Avión ----
+button = new
+button_text = Avion
+button_tooltip = Activar o desactivar Modo Avión
+button_font = Sans Bold 9
+button_font_color = #e2e8f0 100
+button_background_id = 2
+button_padding = 8 4
+button_lclick_command = profesor-airplane
+
+#---- Botón 2: Brillo ----
+button = new
+button_text = Brillo
+button_tooltip = Ajustar brillo de pantalla
+button_font = Sans Bold 9
+button_font_color = #fde047 100
+button_background_id = 2
+button_padding = 8 4
+button_lclick_command = profesor-brightness
+
+#---- Reloj (Hora y Día en español) ----
+time1_format = %H:%M
+time2_format = %a %d %b
+time1_font = Sans Bold 10
+time2_font = Sans 8
+clock_font_color = #f8fafc 100
+clock_padding = 8 2
+clock_background_id = 0
+clock_tooltip = %A %d de %B de %Y
+
+#---- Botón 3: Apagar / Reiniciar ----
+button = new
+button_text = Apagar
+button_tooltip = Apagar o reiniciar el computador
+button_font = Sans Bold 9
+button_font_color = #fca5a5 100
+button_background_id = 2
+button_padding = 8 4
+button_lclick_command = profesor-power

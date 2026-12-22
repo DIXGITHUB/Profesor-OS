@@ -1,0 +1,12 @@
+#!/bin/bash
+# Alternar Modo Avión (Wi-Fi y Bluetooth)
+
+if rfkill list all 2>/dev/null | grep -q "Soft blocked: yes"; then
+    rfkill unblock all 2>/dev/null || true
+    nmcli radio all on 2>/dev/null || true
+    notify-send "Profesor OS" "Modo Avión DESACTIVADO (Wi-Fi y Bluetooth activos)" 2>/dev/null || true
+else
+    rfkill block all 2>/dev/null || true
+    nmcli radio all off 2>/dev/null || true
+    notify-send "Profesor OS" "Modo Avión ACTIVADO" 2>/dev/null || true
+fi

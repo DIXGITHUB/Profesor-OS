@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Name=Instalar Profesor OS
+Comment=Instalar Profesor OS en el disco duro de este computador
+Exec=sudo /usr/local/bin/profesor-installer
+Icon=system-software-install
+Terminal=false
+Type=Application
+Categories=System;

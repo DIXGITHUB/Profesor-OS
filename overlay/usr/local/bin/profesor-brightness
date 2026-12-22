@@ -1,0 +1,26 @@
+#!/bin/bash
+# Control de brillo simple para Profesor OS (brightnessctl con respaldo xrandr)
+
+if brightnessctl info >/dev/null 2>&1; then
+    CURRENT=$(brightnessctl -m | awk -F, '{gsub("%",""); print $4}')
+    [ -z "$CURRENT" ] && CURRENT=70
+    NEW=$(zenity --scale \
+        --title="Brillo de pantalla" \
+        --text="Ajusta el brillo:" \
+        --min-value=10 --max-value=100 --step=5 --value="$CURRENT" \
+        --width=300 2>/dev/null)
+    if [ -n "$NEW" ]; then
+        brightnessctl set "${NEW}%" >/dev/null 2>&1
+    fi
+else
+    OUTPUT=$(xrandr --query | awk '/ connected/{print $1; exit}')
+    NEW=$(zenity --scale \
+        --title="Brillo de pantalla" \
+        --text="Ajusta el brillo:" \
+        --min-value=20 --max-value=100 --step=5 --value=100 \
+        --width=300 2>/dev/null)
+    if [ -n "$NEW" ] && [ -n "$OUTPUT" ]; then
+        VAL=$(awk "BEGIN {printf \"%.2f\", $NEW/100}")
+        xrandr --output "$OUTPUT" --brightness "$VAL" 2>/dev/null
+    fi
+fi

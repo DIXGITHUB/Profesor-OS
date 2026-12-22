@@ -1,0 +1,11 @@
+#!/bin/sh
+# Google Chrome optimizado para computadores con 2 GB de RAM
+exec /usr/bin/google-chrome-stable \
+  --lang=es-419 \
+  --no-first-run \
+  --no-default-browser-check \
+  --disable-background-networking \
+  --disable-sync \
+  --disable-features=Translate \
+  --renderer-process-limit=3 \
+  "$@"
