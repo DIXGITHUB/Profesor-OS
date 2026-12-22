@@ -1,0 +1,48 @@
+#!/bin/bash
+# Actualizador seguro de Profesor OS (NO borra ni toca archivos personales)
+set -euo pipefail
+
+if [ "$(id -u)" -ne 0 ]; then
+    exec sudo "$0" "$@"
+fi
+
+REPO_TARBALL="https://github.com/DIXGITHUB/Profesor-OS/archive/refs/heads/main.tar.gz"
+TMP_DIR="/tmp/profesor-os-update"
+
+echo "=== [1/3] Actualizando sistema y Google Chrome (sin tocar tus archivos) ==="
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -qq
+apt-get upgrade -y -qq
+apt-get autoremove -y -qq
+apt-get clean
+
+echo "=== [2/3] Descargando mejoras de Profesor OS desde GitHub ==="
+rm -rf "$TMP_DIR"
+mkdir -p "$TMP_DIR"
+if curl -fsSL "$REPO_TARBALL" | tar -xz -C "$TMP_DIR" --strip-components=1; then
+    echo "=== [3/3] Aplicando mejoras de interfaz y scripts (carpetas personales intactas) ==="
+    if [ -d "$TMP_DIR/overlay/usr/local/bin" ]; then
+        cp -a "$TMP_DIR/overlay/usr/local/bin/." /usr/local/bin/
+        chmod +x /usr/local/bin/profesor-*
+    fi
+    if [ -d "$TMP_DIR/overlay/usr/share/profesor-os" ]; then
+        mkdir -p /usr/share/profesor-os
+        cp -a "$TMP_DIR/overlay/usr/share/profesor-os/." /usr/share/profesor-os/
+    fi
+    if [ -d "$TMP_DIR/overlay/etc/systemd/logind.conf.d" ]; then
+        mkdir -p /etc/systemd/logind.conf.d
+        cp -a "$TMP_DIR/overlay/etc/systemd/logind.conf.d/." /etc/systemd/logind.conf.d/
+    fi
+    if [ -d "$TMP_DIR/overlay/etc/skel/.config" ]; then
+        cp -a "$TMP_DIR/overlay/etc/skel/.config/." /etc/skel/.config/
+        if [ -d /home/profesor ]; then
+            cp -a "$TMP_DIR/overlay/etc/skel/.config/." /home/profesor/.config/
+            chown -R profesor:profesor /home/profesor/.config
+        fi
+    fi
+    rm -rf "$TMP_DIR"
+    echo "¡Profesor OS actualizado correctamente! Reinicia si hubo cambios visuales."
+else
+    rm -rf "$TMP_DIR"
+    echo "Sistema y Chrome actualizados (no se pudo conectar a GitHub para cambios de interfaz)."
+fi

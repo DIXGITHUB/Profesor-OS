@@ -19,8 +19,14 @@ Sistema operativo ultra liviano basado en Debian 12 mínimo, diseñado para comp
 1. Descarga **`profesor-os-1.0-amd64.iso`** desde la sección **Releases** de este repositorio.
 2. En otro computador, abre **[Rufus](https://rufus.ie)**, conecta un pendrive (mínimo 4 GB), selecciona `profesor-os-1.0-amd64.iso` y presiona **Empezar**.
 3. Conecta el pendrive al computador donde lo instalarás, préndelo y entra al **Boot Menu** (`F12`, `F8`, `Esc` o `F2`) para arrancar desde el USB.
-4. Selecciona **`Profesor OS 1.0 (Iniciar / Instalar)`**.
-5. Haz clic en el ícono **Instalar Profesor OS** en la barra inferior, elige el disco interno, confirma y al terminar retira el pendrive y reinicia.
+4. Selecciona **`Profesor OS (Iniciar / Instalar)`**.
+5. Haz doble clic en el ícono **Instalar Profesor OS** en el escritorio, elige el disco interno, confirma y al terminar retira el pendrive y reinicia.
+
+## Cómo actualizar sin perder nada
+Para actualizar Google Chrome, el sistema y futuras mejoras de Profesor OS manteniendo intactas todas las carpetas y archivos personales:
+```bash
+profesor-update
+```
 
 ## Compilar la ISO desde cero
 ```bash

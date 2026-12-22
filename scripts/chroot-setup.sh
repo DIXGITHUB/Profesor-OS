@@ -132,10 +132,10 @@ cat > /etc/hosts <<EOF
 EOF
 
 cat > /etc/os-release <<EOF
-PRETTY_NAME="Profesor OS 1.0"
+PRETTY_NAME="Profesor OS 1.2"
 NAME="Profesor OS"
-VERSION_ID="1.0"
-VERSION="1.0 (Ligero)"
+VERSION_ID="1.2"
+VERSION="1.2 (Ligero)"
 ID=profesor-os
 ID_LIKE=debian
 HOME_URL="https://github.com/DIXGITHUB"

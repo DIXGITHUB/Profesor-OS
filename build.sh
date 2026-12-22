@@ -6,7 +6,7 @@ PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 WORK_DIR="${PROJECT_DIR}/work"
 CHROOT_DIR="${WORK_DIR}/chroot"
 ISO_DIR="${WORK_DIR}/iso"
-OUT_ISO="${PROJECT_DIR}/profesor-os-1.1-amd64.iso"
+OUT_ISO="${PROJECT_DIR}/profesor-os-1.2-amd64.iso"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "Ejecuta este script con sudo: sudo ./build.sh"
@@ -68,12 +68,12 @@ cat > "${ISO_DIR}/boot/grub/grub.cfg" <<EOF
 set default=0
 set timeout=5
 
-menuentry "Profesor OS 1.0 (Iniciar / Instalar)" {
+menuentry "Profesor OS (Iniciar / Instalar)" {
     linux /live/vmlinuz boot=live quiet locales=es_MX.UTF-8 keyboard-layouts=latam
     initrd /live/initrd
 }
 
-menuentry "Profesor OS 1.0 (Modo seguro gráficos)" {
+menuentry "Profesor OS (Modo seguro gráficos)" {
     linux /live/vmlinuz boot=live nomodeset locales=es_MX.UTF-8 keyboard-layouts=latam
     initrd /live/initrd
 }
