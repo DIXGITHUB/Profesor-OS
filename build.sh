@@ -6,7 +6,7 @@ PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 WORK_DIR="${PROJECT_DIR}/work"
 CHROOT_DIR="${WORK_DIR}/chroot"
 ISO_DIR="${WORK_DIR}/iso"
-OUT_ISO="${PROJECT_DIR}/profesor-os-1.2-amd64.iso"
+OUT_ISO="${PROJECT_DIR}/profesor-os-1.3-amd64.iso"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "Ejecuta este script con sudo: sudo ./build.sh"

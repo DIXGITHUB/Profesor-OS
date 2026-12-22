@@ -47,6 +47,9 @@ zenity --question \
 echo "5"; echo "# Preparando particiones en $TARGET..."
 swapoff -a 2>/dev/null || true
 umount -R /mnt/profesor-target 2>/dev/null || true
+for p in "${TARGET}"*; do
+    [ "$p" != "$TARGET" ] && umount -lf "$p" 2>/dev/null || true
+done
 mkdir -p /mnt/profesor-target
 
 if [[ "$TARGET" == *nvme* || "$TARGET" == *mmcblk* ]]; then
@@ -113,13 +116,16 @@ mount --bind /proc /mnt/profesor-target/proc
 mount --bind /sys /mnt/profesor-target/sys
 
 if [ "$IS_UEFI" -eq 1 ]; then
-    chroot /mnt/profesor-target grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ProfesorOS --recheck >/dev/null 2>&1
+    chroot /mnt/profesor-target grub-install --target=x86_64-efi --efi-directory=/boot/efi --removable --no-nvram --recheck >/dev/null 2>&1
+    chroot /mnt/profesor-target grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=ProfesorOS --recheck >/dev/null 2>&1 || true
 else
     chroot /mnt/profesor-target grub-install --target=i386-pc --recheck "$TARGET" >/dev/null 2>&1
 fi
 chroot /mnt/profesor-target update-grub >/dev/null 2>&1
 
+sync
 umount -R /mnt/profesor-target 2>/dev/null || true
+sync
 echo "100"; echo "# ¡Instalación terminada!"
 ) | zenity --progress \
     --title="Instalando Profesor OS" \
@@ -129,7 +135,10 @@ echo "100"; echo "# ¡Instalación terminada!"
     --no-cancel \
     --width=420 2>/dev/null
 
-zenity --info \
-    --title="¡Listo!" \
-    --text="Profesor OS quedó instalado correctamente.\n\nApaga o reinicia el computador y retira el pendrive." \
-    --width=380 2>/dev/null
+if zenity --question \
+    --title="¡Instalación lista!" \
+    --text="Profesor OS quedó instalado correctamente.\n\nPresiona 'Apagar ahora'. Cuando la pantalla se apague por completo, saca el pendrive y vuelve a prender el computador." \
+    --ok-label="Apagar ahora" --cancel-label="Cerrar" \
+    --width=420 2>/dev/null; then
+    systemctl poweroff
+fi

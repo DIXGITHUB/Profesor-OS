@@ -37,17 +37,21 @@ apt-get install -y -qq --no-install-recommends \
     rfkill \
     network-manager \
     network-manager-gnome \
+    wpasupplicant \
+    iw \
     bluez \
     blueman \
     firmware-linux-free \
     firmware-iwlwifi \
     firmware-realtek \
     firmware-atheros \
+    firmware-brcm80211 \
     firmware-misc-nonfree \
     parted \
     dosfstools \
     e2fsprogs \
     squashfs-tools \
+    efibootmgr \
     grub-pc-bin \
     grub-efi-amd64-bin \
     grub-common \
@@ -132,10 +136,10 @@ cat > /etc/hosts <<EOF
 EOF
 
 cat > /etc/os-release <<EOF
-PRETTY_NAME="Profesor OS 1.2"
+PRETTY_NAME="Profesor OS 1.3"
 NAME="Profesor OS"
-VERSION_ID="1.2"
-VERSION="1.2 (Ligero)"
+VERSION_ID="1.3"
+VERSION="1.3 (Ligero)"
 ID=profesor-os
 ID_LIKE=debian
 HOME_URL="https://github.com/DIXGITHUB"

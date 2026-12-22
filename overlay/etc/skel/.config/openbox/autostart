@@ -1,5 +1,8 @@
 # Profesor OS - Arranque ultra liviano
 
+# Desbloquear Wi-Fi/Bluetooth al arrancar (importante en laptops HP)
+sudo rfkill unblock all 2>/dev/null || true
+
 # Escritorio con íconos, nombres, Papelera y clic derecho -> Crear carpeta
 pcmanfm --desktop &
 
