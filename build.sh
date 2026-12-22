@@ -6,7 +6,7 @@ PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 WORK_DIR="${PROJECT_DIR}/work"
 CHROOT_DIR="${WORK_DIR}/chroot"
 ISO_DIR="${WORK_DIR}/iso"
-OUT_ISO="${PROJECT_DIR}/profesor-os-1.3-amd64.iso"
+OUT_ISO="${PROJECT_DIR}/profesor-os-1.3.1-amd64.iso"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "Ejecuta este script con sudo: sudo ./build.sh"
@@ -65,6 +65,8 @@ mksquashfs "${CHROOT_DIR}" "${ISO_DIR}/live/filesystem.squashfs" \
 
 echo ">>> [6/6] Generando ISO híbrida BIOS + UEFI (${OUT_ISO})..."
 cat > "${ISO_DIR}/boot/grub/grub.cfg" <<EOF
+insmod all_video
+search --no-floppy --set=root --file /live/vmlinuz
 set default=0
 set timeout=5
 
@@ -78,6 +80,28 @@ menuentry "Profesor OS (Modo seguro gráficos)" {
     initrd /live/initrd
 }
 EOF
+
+# BOOTX64.EFI autónomo en la raíz de la ISO para compatibilidad total con Rufus (Modo ISO FAT32 + UEFI HP)
+mkdir -p "${ISO_DIR}/EFI/BOOT"
+cat > "${WORK_DIR}/efi-grub.cfg" <<'EOF'
+insmod part_gpt
+insmod part_msdos
+insmod fat
+insmod iso9660
+insmod ext2
+insmod ntfs
+insmod all_video
+insmod configfile
+insmod linux
+search --no-floppy --set=root --file /live/vmlinuz
+configfile ($root)/boot/grub/grub.cfg
+EOF
+grub-mkstandalone \
+    --format=x86_64-efi \
+    --output="${ISO_DIR}/EFI/BOOT/BOOTX64.EFI" \
+    --locales="" \
+    --fonts="" \
+    "boot/grub/grub.cfg=${WORK_DIR}/efi-grub.cfg"
 
 grub-mkrescue -o "${OUT_ISO}" "${ISO_DIR}" -- -volid "PROFESOR_OS"
 
