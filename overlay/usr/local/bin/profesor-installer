@@ -103,8 +103,8 @@ mkswap /mnt/profesor-target/swapfile >/dev/null
 
 # Quitar el icono del instalador del sistema ya instalado
 rm -f /mnt/profesor-target/usr/share/applications/profesor-installer.desktop
-sed -i '/profesor-installer\.desktop/d' /mnt/profesor-target/home/profesor/.config/tint2/tint2rc 2>/dev/null || true
-sed -i '/profesor-installer\.desktop/d' /mnt/profesor-target/etc/skel/.config/tint2/tint2rc 2>/dev/null || true
+rm -f "/mnt/profesor-target/home/profesor/Escritorio/Instalar Profesor OS.desktop"
+rm -f "/mnt/profesor-target/etc/skel/Escritorio/Instalar Profesor OS.desktop"
 
 echo "85"; echo "# Instalando cargador de arranque GRUB..."
 mount --bind /dev /mnt/profesor-target/dev

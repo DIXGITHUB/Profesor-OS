@@ -10,4 +10,4 @@ setxkbmap latam 2>/dev/null || setxkbmap es 2>/dev/null || true
 # Activar cursor visible
 xsetroot -cursor_name left_ptr
 
-exec openbox-session
+exec dbus-run-session openbox-session

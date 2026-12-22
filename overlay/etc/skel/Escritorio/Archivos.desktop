@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Name=Archivos
+Exec=pcmanfm %U
+Icon=system-file-manager
+Terminal=false
+Type=Application

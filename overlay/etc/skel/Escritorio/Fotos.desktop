@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Name=Fotos
+Exec=viewnior %U
+Icon=viewnior
+Terminal=false
+Type=Application

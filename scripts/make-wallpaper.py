@@ -3,56 +3,89 @@ import os
 import sys
 from PIL import Image, ImageDraw, ImageFont
 
-out_path = sys.argv[1] if len(sys.argv) > 1 else "wallpaper.png"
+out_dir = sys.argv[1] if len(sys.argv) > 1 else "."
+os.makedirs(out_dir, exist_ok=True)
+
+# --- 1. Wallpaper limpio con solo círculo y "HP" al centro (supersampled 2x para bordes suaves) ---
 W, H = 1920, 1080
-img = Image.new("RGB", (W, H), (15, 23, 42))
+S = 2
+img = Image.new("RGB", (W * S, H * S), (11, 17, 32))
 draw = ImageDraw.Draw(img)
 
-# Subtle dark navy-to-slate vertical gradient
-for y in range(H):
-    t = y / (H - 1)
-    r = int(12 + (24 - 12) * t)
-    g = int(18 + (36 - 18) * t)
-    b = int(34 + (58 - 34) * t)
-    draw.line([(0, y), (W, y)], fill=(r, g, b))
+for y in range(H * S):
+    t = y / (H * S - 1)
+    r = int(11 + (22 - 11) * t)
+    g = int(17 + (32 - 17) * t)
+    b = int(32 + (54 - 32) * t)
+    draw.line([(0, y), (W * S, y)], fill=(r, g, b))
 
-# Subtle minimal accent ring in center
-cx, cy = W // 2, H // 2 - 30
-draw.ellipse((cx - 72, cy - 110, cx + 72, cy + 34), outline=(56, 189, 248), width=4)
-draw.ellipse((cx - 52, cy - 90, cx + 52, cy + 14), outline=(99, 102, 241), width=2)
+cx, cy = (W * S) // 2, (H * S) // 2
+rad = 115 * S
+# Círculo limpio y sutil
+draw.ellipse(
+    (cx - rad, cy - rad, cx + rad, cy + rad),
+    fill=(17, 25, 45),
+    outline=(226, 232, 240),
+    width=4 * S,
+)
 
-# Load font
-font_title = None
-font_sub = None
+font_hp = None
 for fp in [
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
 ]:
     if os.path.exists(fp):
-        font_title = ImageFont.truetype(fp, 54)
-        font_sub = ImageFont.truetype(fp.replace("-Bold", ""), 22) if os.path.exists(fp.replace("-Bold", "")) else ImageFont.truetype(fp, 22)
+        font_hp = ImageFont.truetype(fp, 78 * S)
         break
-if font_title is None:
-    font_title = ImageFont.load_default()
-    font_sub = ImageFont.load_default()
+if font_hp is None:
+    font_hp = ImageFont.load_default()
 
-title = "Profesor OS"
-sub = "Rápido  ·  Simple  ·  Ligero"
-
-tb = draw.textbbox((0, 0), title, font=font_title)
+text = "HP"
+tb = draw.textbbox((0, 0), text, font=font_hp)
 tw = tb[2] - tb[0]
-draw.text((cx - tw // 2, cy + 56), title, fill=(241, 245, 249), font=font_title)
+th = tb[3] - tb[1]
+draw.text((cx - tw // 2 - tb[0], cy - th // 2 - tb[1]), text, fill=(248, 250, 252), font=font_hp)
 
-sb = draw.textbbox((0, 0), sub, font=font_sub)
-sw = sb[2] - sb[0]
-draw.text((cx - sw // 2, cy + 126), sub, fill=(148, 163, 184), font=font_sub)
+wallpaper = img.resize((W, H), Image.LANCZOS)
+wp_path = os.path.join(out_dir, "wallpaper.png")
+wallpaper.save(wp_path, "PNG")
+print(f"Wallpaper generado en {wp_path}")
 
-# Letter "P" inside the ring
-pb = draw.textbbox((0, 0), "P", font=font_title)
-pw = pb[2] - pb[0]
-ph = pb[3] - pb[1]
-draw.text((cx - pw // 2, cy - 38 - ph // 2 - 4), "P", fill=(224, 242, 254), font=font_title)
+# --- 2. Ícono limpio de solcito para el brillo en la barra inferior (48x48 supersampled -> 24x24) ---
+import math
+IS = 96
+sun = Image.new("RGBA", (IS, IS), (0, 0, 0, 0))
+sd = ImageDraw.Draw(sun)
+sc = IS // 2
+color = (241, 245, 249, 255)
 
-os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
-img.save(out_path, "PNG")
-print(f"Wallpaper generado en {out_path}")
+# Centro del sol
+sr = 16
+sd.ellipse((sc - sr, sc - sr, sc + sr, sc + sr), fill=color)
+
+# 8 rayos limpios
+for i in range(8):
+    ang = i * (math.pi / 4)
+    x1 = sc + math.cos(ang) * 24
+    y1 = sc + math.sin(ang) * 24
+    x2 = sc + math.cos(ang) * 36
+    y2 = sc + math.sin(ang) * 36
+    sd.line([(x1, y1), (x2, y2)], fill=color, width=7)
+
+sun_small = sun.resize((22, 22), Image.LANCZOS)
+sun_path = os.path.join(out_dir, "sun.png")
+sun_small.save(sun_path, "PNG")
+print(f"Ícono de brillo generado en {sun_path}")
+
+# --- 3. Ícono limpio de parlante para el volumen en la barra inferior ---
+vol = Image.new("RGBA", (IS, IS), (0, 0, 0, 0))
+vd = ImageDraw.Draw(vol)
+# Cuerpo del parlante
+vd.polygon([(16, 36), (34, 36), (54, 18), (54, 78), (34, 60), (16, 60)], fill=color)
+# Ondas de sonido
+vd.arc((48, 30, 72, 66), start=-55, end=55, fill=color, width=6)
+vd.arc((56, 20, 86, 76), start=-55, end=55, fill=color, width=6)
+vol_small = vol.resize((22, 22), Image.LANCZOS)
+vol_path = os.path.join(out_dir, "volume.png")
+vol_small.save(vol_path, "PNG")
+print(f"Ícono de volumen generado en {vol_path}")

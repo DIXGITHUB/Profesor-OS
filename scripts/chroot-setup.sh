@@ -72,13 +72,15 @@ apt-get install -y -qq --no-install-recommends \
     zenity \
     pipewire-audio \
     pipewire-alsa \
+    pipewire-pulse \
     wireplumber \
     alsa-utils \
     volumeicon-alsa \
     papirus-icon-theme \
     fonts-dejavu-core \
     fonts-liberation \
-    xdg-utils
+    xdg-utils \
+    xdg-user-dirs
 
 echo "=== [5/8] Instalando SOLO las apps pedidas: Video, Fotos, Archivos mínimos y Google Chrome ==="
 apt-get install -y -qq --no-install-recommends \
@@ -152,8 +154,11 @@ echo "root:profesor" | chpasswd
 echo "profesor ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/profesor
 chmod 440 /etc/sudoers.d/profesor
 
-# Copiar configuración de /etc/skel al home de profesor
+# Copiar configuración de /etc/skel al home de profesor y crear carpetas en español
 cp -a /etc/skel/. /home/profesor/
+mkdir -p /home/profesor/{Escritorio,Descargas,Documentos,Imágenes,Videos}
+chmod +x /home/profesor/Escritorio/*.desktop 2>/dev/null || true
+chmod +x /etc/skel/Escritorio/*.desktop 2>/dev/null || true
 chown -R profesor:profesor /home/profesor
 
 # Auto-login en tty1 sin Display Manager pesado

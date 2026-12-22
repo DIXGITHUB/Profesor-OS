@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Name=Papelera
+Exec=pcmanfm trash:///
+Icon=user-trash
+Terminal=false
+Type=Application

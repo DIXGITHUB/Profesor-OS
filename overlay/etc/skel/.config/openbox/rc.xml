@@ -60,6 +60,12 @@
     <keybind key="XF86MonBrightnessDown">
       <action name="Execute"><command>brightnessctl set 10%-</command></action>
     </keybind>
+    <keybind key="XF86RFKill">
+      <action name="Execute"><command>profesor-airplane</command></action>
+    </keybind>
+    <keybind key="XF86WLAN">
+      <action name="Execute"><command>profesor-airplane</command></action>
+    </keybind>
   </keyboard>
   <mouse>
     <context name="Frame">

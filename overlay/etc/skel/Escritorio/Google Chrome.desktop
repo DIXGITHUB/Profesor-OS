@@ -1,0 +1,7 @@
+[Desktop Entry]
+Version=1.0
+Name=Google Chrome
+Exec=/usr/local/bin/profesor-chrome %U
+Icon=google-chrome
+Terminal=false
+Type=Application

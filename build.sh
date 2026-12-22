@@ -6,7 +6,7 @@ PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
 WORK_DIR="${PROJECT_DIR}/work"
 CHROOT_DIR="${WORK_DIR}/chroot"
 ISO_DIR="${WORK_DIR}/iso"
-OUT_ISO="${PROJECT_DIR}/profesor-os-1.0-amd64.iso"
+OUT_ISO="${PROJECT_DIR}/profesor-os-1.1-amd64.iso"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "Ejecuta este script con sudo: sudo ./build.sh"
@@ -26,9 +26,9 @@ cleanup_mounts
 rm -rf "${WORK_DIR}"
 mkdir -p "${CHROOT_DIR}" "${ISO_DIR}/live" "${ISO_DIR}/boot/grub"
 
-echo ">>> [2/6] Generando fondo de pantalla de Profesor OS..."
+echo ">>> [2/6] Generando fondo de pantalla (HP) e ícono de brillo..."
 python3 "${PROJECT_DIR}/scripts/make-wallpaper.py" \
-    "${PROJECT_DIR}/overlay/usr/share/profesor-os/wallpaper.png"
+    "${PROJECT_DIR}/overlay/usr/share/profesor-os"
 
 echo ">>> [3/6] Descargando base mínima de Debian 12 (bookworm)..."
 KEYRING="/usr/share/keyrings/debian-bookworm-release.gpg"

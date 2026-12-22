@@ -1,0 +1,28 @@
+#!/bin/bash
+# Control de volumen simple con barra deslizable para Profesor OS
+
+get_vol() {
+    if command -v wpctl >/dev/null 2>&1; then
+        V=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null | awk '{printf "%d", $2*100}')
+        [ -n "$V" ] && echo "$V" && return
+    fi
+    amixer get Master 2>/dev/null | grep -oE '[0-9]+%' | head -n1 | tr -d '%' || echo "70"
+}
+
+CURRENT=$(get_vol)
+[ -z "$CURRENT" ] && CURRENT=70
+
+NEW=$(zenity --scale \
+    --title="Volumen" \
+    --text="Ajusta el volumen:" \
+    --min-value=0 --max-value=100 --step=5 --value="$CURRENT" \
+    --width=300 2>/dev/null)
+
+if [ -n "$NEW" ]; then
+    if command -v wpctl >/dev/null 2>&1; then
+        wpctl set-mute @DEFAULT_AUDIO_SINK@ 0 2>/dev/null || true
+        wpctl set-volume @DEFAULT_AUDIO_SINK@ "${NEW}%" 2>/dev/null || true
+    fi
+    amixer -q sset Master unmute 2>/dev/null || true
+    amixer -q sset Master "${NEW}%" 2>/dev/null || true
+fi
